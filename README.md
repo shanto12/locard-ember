@@ -6,6 +6,8 @@ Locard Ember is the Ember edition of [Locard](https://locard.si), a glass-box AI
 
 Built for the **Muse Ember Hackathon** (Meta for Developers × Cerebral Valley), Nov 23 – Dec 2, 2026. Solo build. Prize tracks: *Scale the Real World* (primary) and *Best Frontier Build*.
 
+**Live demo:** https://locard-ember.shantomathew.workers.dev — a replay of the frozen run (currently the stub-run preview; rebuilt from the live Ember run before submission).
+
 ## Headline metrics
 
 The live Ember run lands the moment selection and credits arrive (application pending since Nov 19). Until then the pipeline is proven end to end on a **stub transport** — a deterministic offline stand-in that implements the same tool-call protocol. Stub numbers below are **measured on the stub run and labelled simulated**: they prove the machinery and the cost *shape*, not the model's accuracy. The live run replaces them in this table before submission.
