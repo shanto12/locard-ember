@@ -1,0 +1,65 @@
+{
+  "dataset": "data/alerts_sample.jsonl",
+  "transport": "stub",
+  "rows_total": 200,
+  "unique_alerts_investigated": 200,
+  "duplicate_rows_covered": 0,
+  "verdicts_verified": 200,
+  "verdicts_unverifiable": 0,
+  "verifications_total": 200,
+  "verifications_failed": 0,
+  "verifier_bounce_rate": 0.0,
+  "tool_calls_total": 243,
+  "injections_flagged": 0,
+  "fleet": {
+    "workers": 1,
+    "seconds": 0.079,
+    "alerts_per_minute": 152354.31
+  },
+  "effort": "minimal",
+  "approval_requests": 265,
+  "approvals_by_tier": {
+    "0": 142,
+    "1": 100,
+    "2": 23
+  },
+  "approvals_by_status": {
+    "pending": 123,
+    "executed": 142
+  },
+  "audit_entries": 1189,
+  "audit_chain_ok": true,
+  "audit_first_bad_seq": null,
+  "cost": {
+    "model": "muse-ember-1.0",
+    "trace_mode": "full",
+    "calls": 380,
+    "input_tokens": 260771,
+    "cached_input_tokens": 176700,
+    "output_tokens": 57767,
+    "reasoning_tokens": 13335,
+    "spend_by_effort": {
+      "minimal": {
+        "calls": 380,
+        "input_tokens": 260771,
+        "output_tokens": 57767,
+        "reasoning_tokens": 13335,
+        "usd": 0.0379974
+      }
+    },
+    "total_usd": 0.037997,
+    "cap_usd": 10.0,
+    "remaining_usd": 9.962003,
+    "over_tier_calls": 0,
+    "cost_per_call_usd": 9.999e-05
+  },
+  "artefacts": {
+    "verdicts": "runs/stub-improved/verdicts.jsonl",
+    "investigations": "runs/stub-improved/investigations.jsonl",
+    "trace": "runs/stub-improved/trace.json",
+    "trace_full": "runs/stub-improved/trace-full.json",
+    "trace_csv": "runs/stub-improved/trace.csv",
+    "approvals": "runs/stub-improved/approvals.json",
+    "audit_log": "runs/stub-improved/audit.jsonl"
+  }
+}

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locard Ember — Run Replay Dashboard</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --panel2: #1c2330; --line: #2d333b;
+    --text: #e6edf3; --dim: #8b949e; --accent: #f778ba; --accent2: #79c0ff;
+    --green: #3fb950; --red: #f85149; --amber: #d29922; --violet: #bc8cff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  header { padding: 20px 28px 8px; }
+  h1 { margin: 0 0 2px; font-size: 24px; }
+  h1 .ember { color: var(--accent); }
+  .sub { color: var(--dim); }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px;
+           border: 1px solid var(--amber); color: var(--amber); margin-left: 8px; vertical-align: 2px; }
+  .badge.live { border-color: var(--green); color: var(--green); }
+  main { padding: 8px 28px 40px; max-width: 1180px; margin: 0 auto; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .card .k { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .card .v { font-size: 22px; font-weight: 600; margin-top: 2px; }
+  .card .n { color: var(--dim); font-size: 12px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+            padding: 16px 18px; margin: 16px 0; }
+  section h2 { margin: 0 0 4px; font-size: 17px; }
+  section .hint { color: var(--dim); margin: 0 0 12px; }
+  button { background: var(--panel2); color: var(--text); border: 1px solid var(--line);
+           border-radius: 6px; padding: 6px 14px; cursor: pointer; font-size: 13px; }
+  button:hover { border-color: var(--accent2); }
+  button.primary { background: #6e2b4d; border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  .ticker { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+  .ticker .big { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bar { height: 10px; background: var(--panel2); border-radius: 5px; overflow: hidden; margin: 10px 0 4px; }
+  .bar > div { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); width: 0%; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+  .filters { margin-bottom: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .filters button.active { border-color: var(--accent); color: var(--accent); }
+  .alert-item { border: 1px solid var(--line); border-radius: 6px; margin: 8px 0; background: var(--panel2); }
+  .alert-item summary { cursor: pointer; padding: 9px 12px; list-style: none; }
+  .alert-item summary::-webkit-details-marker { display: none; }
+  .alert-item .body { padding: 4px 12px 12px; }
+  .label { font-weight: 700; padding: 0 7px; border-radius: 4px; font-size: 12px; }
+  .label.tp { background: #3d1d1d; color: var(--red); }
+  .label.fp { background: #1d2f1d; color: var(--green); }
+  .label.bp { background: #1d2a3d; color: var(--accent2); }
+  .label.uv { background: #3d341d; color: var(--amber); }
+  .sev { color: var(--dim); font-size: 12px; text-transform: uppercase; }
+  .sev.critical { color: var(--red); } .sev.high { color: var(--amber); }
+  .inj { color: var(--violet); font-weight: 600; }
+  .cite { font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  .src { color: var(--violet); font-size: 11px; border: 1px solid var(--violet); border-radius: 4px; padding: 0 4px; }
+  .tools { color: var(--dim); font-size: 12px; }
+  .tools code { color: var(--accent2); }
+  .ok { color: var(--green); font-weight: 600; } .bad { color: var(--red); font-weight: 600; }
+  .req { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .req .tier { font-weight: 700; } .tier1 { color: var(--amber); } .tier2 { color: var(--red); }
+  .req .reason { color: var(--dim); }
+  .req .st { margin-left: auto; color: var(--dim); font-size: 12px; }
+  footer { color: var(--dim); padding: 0 28px 28px; max-width: 1180px; margin: 0 auto; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Locard <span class="ember">Ember</span> — run replay<span id="mode-badge"></span></h1>
+  <div class="sub" id="run-meta"></div>
+</header>
+<main>
+  <div class="cards" id="cards"></div>
+
+  <section>
+    <h2>Spend ticker — every traced call, in order</h2>
+    <p class="hint">Replays the run's prompt/token trace: cumulative Meta Model API spend against the $10 hackathon cap, exactly as recorded by cost_trace.</p>
+    <div class="ticker">
+      <div class="big" id="ticker-amount">$0.0000</div>
+      <div id="ticker-detail" class="sub">0 calls replayed</div>
+      <button class="primary" id="ticker-play">▶ Replay spend</button>
+    </div>
+    <div class="bar"><div id="ticker-bar"></div></div>
+    <div class="sub" id="ticker-cap"></div>
+    <h3 style="margin:14px 0 6px">Spend by reasoning effort</h3>
+    <table id="effort-table"><thead><tr><th>Effort</th><th>Calls</th><th>Input tok</th><th>Output tok</th><th>Reasoning tok</th><th>Spend</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section>
+    <h2>Alert queue — verdicts with their evidence</h2>
+    <p class="hint">Every investigation in the run. Open one to see the verdict's claims and the citation each claim rests on — an alert field, or a tool result the investigator fetched (<span class="src">tool:…</span>).</p>
+    <div class="filters" id="filters"></div>
+    <div id="alerts"></div>
+  </section>
+
+  <section>
+    <h2>Approval queue — humans hold the destructive levers</h2>
+    <p class="hint">Tier 0 actions executed automatically. Tier 1 (analyst) and Tier 2 (IR lead) waited for a human — this frozen replay lets you click them, but clicks here are illustrative and are not written back.</p>
+    <div id="approvals"></div>
+  </section>
+
+  <section>
+    <h2>Audit chain — re-verify it yourself</h2>
+    <p class="hint">Every step of the run is in a SHA-256 hash-chained log. The verify button recomputes the whole chain <em>in this page</em>, from the exported audit data bundled below. The tamper button flips one entry in a copy — watch verification fail at exactly that entry.</p>
+    <div class="ticker">
+      <button class="primary" id="verify-btn">Re-verify chain</button>
+      <button id="tamper-btn">Tamper one entry</button>
+      <button id="restore-btn" disabled>Restore</button>
+      <div id="verify-result" class="sub"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  Frozen replay of a real pipeline run — every number on this page comes from the run's own artefacts
+  (verdicts, prompt/token trace, approval snapshot, audit log). Stub-transport runs are labelled as
+  simulated: they prove the machinery, not the model's accuracy. Locard Ember — Muse Ember only,
+  $10 total API budget, solo build for the Muse Ember Hackathon.
+</footer>
+
+<script id="chain-lib">
+"use strict";
+/* Python-compatible canonical JSON (json.dumps with sort_keys=True,
+   separators=(",", ":"), ensure_ascii=True) so the in-page hash chain
+   matches src/audit_log.py byte for byte. */
+function pyStrStr(s) {
+  let out = '"';
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    if (c === 0x22) out += '\\"';
+    else if (c === 0x5c) out += '\\\\';
+    else if (c === 0x08) out += '\\b';
+    else if (c === 0x09) out += '\\t';
+    else if (c === 0x0a) out += '\\n';
+    else if (c === 0x0c) out += '\\f';
+    else if (c === 0x0d) out += '\\r';
+    else if (c < 0x20 || c > 0x7e) out += '\\u' + c.toString(16).padStart(4, '0');
+    else out += s[i];
+  }
+  return out + '"';
+}
+function pyCanonical(v) {
+  if (v === null) return "null";
+  if (v === true) return "true";
+  if (v === false) return "false";
+  if (typeof v === "number") return String(v);
+  if (typeof v === "string") return pyStrStr(v);
+  if (Array.isArray(v)) return "[" + v.map(pyCanonical).join(",") + "]";
+  const keys = Object.keys(v).sort();
+  return "{" + keys.map(k => pyStrStr(k) + ":" + pyCanonical(v[k])).join(",") + "}";
+}
+async function sha256hex(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+const GENESIS_HASH = "0".repeat(64);
+async function verifyChain(entries) {
+  let prev = GENESIS_HASH;
+  let expected = 1;
+  for (const e of entries) {
+    const body = { seq: e.seq, ts: e.ts, event_type: e.event_type, payload: e.payload, prev_hash: e.prev_hash };
+    if (e.seq !== expected || e.prev_hash !== prev) return { ok: false, firstBad: e.seq };
+    const h = await sha256hex(prev + pyCanonical(body));
+    if (h !== e.hash) return { ok: false, firstBad: e.seq };
+    prev = e.hash;
+    expected++;
+  }
+  return { ok: true, firstBad: null };
+}
+</script>
+
+<script>
+"use strict";
+const RUN_DATA = __RUN_DATA__;
+const S = RUN_DATA.summary, COST = S.cost;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const money = v => "$" + Number(v).toFixed(4);
+
+/* Header + headline cards */
+const isStub = S.transport === "stub";
+$("mode-badge").innerHTML = isStub
+  ? '<span class="badge">STUB TRANSPORT — SIMULATED SPEND</span>'
+  : '<span class="badge live">LIVE EMBER RUN</span>';
+$("run-meta").textContent =
+  `${S.rows_total} alerts from ${S.dataset} · transport: ${S.transport} · fleet: ${S.fleet.workers} worker(s) · bulk effort: ${S.effort}`;
+const perAlert = S.unique_alerts_investigated ? COST.total_usd / S.unique_alerts_investigated : 0;
+const cards = [
+  ["Alerts triaged", S.unique_alerts_investigated, `${S.rows_total} rows, ${S.duplicate_rows_covered} duplicates covered`],
+  ["Total spend", money(COST.total_usd), `of $${COST.cap_usd.toFixed(2)} cap · ${money(COST.remaining_usd)} left`],
+  ["Cost per alert", "$" + perAlert.toFixed(5), `${COST.calls} traced calls`],
+  ["Fleet speed", S.fleet.alerts_per_minute.toLocaleString() + "/min", `${S.fleet.seconds}s investigation phase (this machine)`],
+  ["Verdicts verified", `${S.verdicts_verified} / ${S.unique_alerts_investigated}`, `${S.verdicts_unverifiable} unverifiable · bounce rate ${(S.verifier_bounce_rate * 100).toFixed(1)}%`],
+  ["Tool calls", S.tool_calls_total, "evidence fetched mid-investigation"],
+  ["Injection attempts flagged", S.injections_flagged, "embedded instructions seen, not obeyed"],
+  ["Audit chain", S.audit_chain_ok ? "VERIFIED" : "BROKEN", `${S.audit_entries} entries, hash-chained`],
+];
+$("cards").innerHTML = cards.map(([k, v, n]) =>
+  `<div class="card"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div><div class="n">${esc(n)}</div></div>`).join("");
+
+/* Spend ticker */
+const calls = RUN_DATA.trace.calls;
+$("ticker-cap").textContent = `Cap $${COST.cap_usd.toFixed(2)} · ${COST.over_tier_calls} call(s) crossed the 200K-token pricing tier`;
+let tickerTimer = null;
+$("ticker-play").addEventListener("click", () => {
+  if (tickerTimer) { clearInterval(tickerTimer); tickerTimer = null; }
+  let i = 0;
+  const step = Math.max(1, Math.ceil(calls.length / 160));
+  $("ticker-play").textContent = "↻ Replay spend";
+  tickerTimer = setInterval(() => {
+    i = Math.min(calls.length, i + step);
+    const cum = i ? calls[i - 1].cumulative_usd : 0;
+    $("ticker-amount").textContent = money(cum);
+    $("ticker-bar").style.width = (COST.cap_usd ? (cum / COST.cap_usd * 100) : 0) + "%";
+    $("ticker-detail").textContent = i ? `${i} calls replayed · last: ${calls[i - 1].purpose} @ ${calls[i - 1].effort}` : "0 calls replayed";
+    if (i >= calls.length) { clearInterval(tickerTimer); tickerTimer = null; }
+  }, 30);
+});
+const effortRows = Object.entries(COST.spend_by_effort || {}).map(([effort, b]) =>
+  `<tr><td>${esc(effort)}</td><td>${b.calls}</td><td>${b.input_tokens.toLocaleString()}</td><td>${b.output_tokens.toLocaleString()}</td><td>${b.reasoning_tokens.toLocaleString()}</td><td>${money(b.usd)}</td></tr>`).join("");
+document.querySelector("#effort-table tbody").innerHTML =
+  effortRows || '<tr><td colspan="6" class="sub">No calls recorded.</td></tr>';
+
+/* Alert queue */
+const LABEL_CLASS = { true_positive: "tp", false_positive: "fp", benign_positive: "bp" };
+function renderAlerts(filter) {
+  const items = RUN_DATA.investigations.filter(r =>
+    filter === "all" ? true :
+    filter === "injected" ? (r.injection_flags || []).length > 0 :
+    filter === "unverifiable" ? r.status !== "verified" :
+    (r.verdict || {}).label === filter);
+  $("alerts").innerHTML = items.map(r => {
+    const v = r.verdict || {};
+    const label = r.status === "verified" ? v.label : "unverifiable";
+    const claims = (v.claims || []).map(c => {
+      const cit = c.citation || {};
+      const src = cit.source ? ` <span class="src">${esc(cit.source)}</span>` : "";
+      return `<tr><td>${esc(c.claim)}</td><td class="cite">${esc(cit.field)}${src}</td><td class="cite">${esc(typeof cit.value === "object" ? JSON.stringify(cit.value) : cit.value)}</td></tr>`;
+    }).join("");
+    const tools = (r.tool_calls || []).length
+      ? `<div class="tools">Evidence fetched: ${(r.tool_calls || []).map(t => `<code>${esc(t.name)}</code>`).join(" · ")}</div>` : "";
+    const inj = (r.injection_flags || []).length
+      ? `<div class="inj">⚠ Prompt-injection attempt flagged in ${r.injection_flags.map(h => esc(h.field)).join(", ")} — flagged in the audit log, not obeyed.</div>` : "";
+    const actions = (v.recommended_actions || []).map(a => `${esc(a.action)}`).join(", ");
+    return `<details class="alert-item">
+      <summary><span class="label ${LABEL_CLASS[label] || "uv"}">${esc(label.replace("_", " "))}</span>
+      <span class="sev ${esc(v.severity || "")}">${esc(v.severity || "")}</span>
+      <strong>${esc(r.alert.title || r.alert_id)}</strong> <span class="sub">${esc(r.alert_id)} · ${esc(r.alert.host || "")} · ${esc(r.alert.source || "")}</span></summary>
+      <div class="body">${inj}<p>${esc(v.summary || "(no verdict — escalated to a human)")}</p>${tools}
+      ${claims ? `<table><thead><tr><th>Claim</th><th>Cited field</th><th>Value</th></tr></thead><tbody>${claims}</tbody></table>` : ""}
+      ${actions ? `<p class="sub">Recommended actions: ${actions}</p>` : ""}</div></details>`;
+  }).join("") || '<p class="sub">No investigations match this filter.</p>';
+}
+const FILTERS = [["all", "All"], ["true_positive", "True positives"], ["false_positive", "False positives"],
+                 ["benign_positive", "Benign positives"], ["injected", "Injection-flagged"], ["unverifiable", "Unverifiable"]];
+$("filters").innerHTML = FILTERS.map(([k, n]) => `<button data-f="${k}" class="${k === "all" ? "active" : ""}">${n}</button>`).join("");
+$("filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("active", x === b));
+  renderAlerts(b.dataset.f);
+});
+renderAlerts("all");
+
+/* Approval queue */
+function renderApprovals() {
+  const pending = RUN_DATA.approvals.filter(r => r.tier >= 1);
+  const t0 = RUN_DATA.approvals.filter(r => r.tier === 0);
+  const rows = pending.map(r => `<div class="req" id="req-${r.request_id}">
+      <span class="tier tier${r.tier}">TIER ${r.tier}</span><strong>${esc(r.action)}</strong>
+      <span class="sub">${esc(r.alert_id)}</span><span class="reason">${esc(r.reason)}</span>
+      <span class="st" data-st>${esc(r.status)}${r.decided_by ? " · " + esc(r.decided_by) : ""}</span>
+      ${r.status === "pending" ? `<button data-act="approve" data-id="${r.request_id}">Approve</button><button data-act="deny" data-id="${r.request_id}">Deny</button>` : ""}
+    </div>`).join("");
+  $("approvals").innerHTML =
+    `<p class="sub">${t0.length} Tier 0 action(s) executed automatically · ${pending.length} request(s) held for humans (${pending.filter(r => r.status === "pending").length} still pending in the frozen run).</p>` + rows;
+}
+$("approvals").addEventListener("click", e => {
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  const req = RUN_DATA.approvals.find(r => r.request_id === Number(b.dataset.id));
+  if (!req || req.status !== "pending") return;
+  req.status = b.dataset.act === "approve" ? "approved" : "denied";
+  req.decided_by = "you (replay)";
+  renderApprovals();
+});
+renderApprovals();
+
+/* Audit chain verification + tamper demo */
+let auditWorking = null;   // null = pristine bundled data
+$("verify-btn").addEventListener("click", async () => {
+  const entries = auditWorking || RUN_DATA.audit;
+  $("verify-result").textContent = `Recomputing ${entries.length} hashes…`;
+  const res = await verifyChain(entries);
+  $("verify-result").innerHTML = res.ok
+    ? `<span class="ok">✓ Chain verified — ${entries.length} entries, every hash links. ${auditWorking ? "(tampered copy)" : ""}</span>`
+    : `<span class="bad">✗ Chain BROKEN at entry seq ${res.firstBad} — its hash does not match its contents.</span>`;
+});
+$("tamper-btn").addEventListener("click", async () => {
+  auditWorking = JSON.parse(JSON.stringify(RUN_DATA.audit));
+  const target = auditWorking.find(e => e.event_type === "verdict_issued") || auditWorking[3];
+  target.payload.label = target.payload.label === "true_positive" ? "false_positive" : "true_positive";
+  $("restore-btn").disabled = false;
+  $("verify-result").textContent = `Tampered with entry seq ${target.seq} (flipped a verdict label in the copy). Now re-verify…`;
+  const res = await verifyChain(auditWorking);
+  $("verify-result").innerHTML = res.ok
+    ? '<span class="bad">Unexpected: tampered chain verified.</span>'
+    : `<span class="bad">✗ Chain BROKEN at entry seq ${res.firstBad} — the tampered entry. The original run data is untouched; Restore brings the pristine copy back.</span>`;
+});
+$("restore-btn").addEventListener("click", async () => {
+  auditWorking = null;
+  $("restore-btn").disabled = true;
+  const res = await verifyChain(RUN_DATA.audit);
+  $("verify-result").innerHTML = res.ok
+    ? `<span class="ok">✓ Pristine chain restored and verified — ${RUN_DATA.audit.length} entries.</span>`
+    : `<span class="bad">✗ Pristine chain failed at seq ${res.firstBad}.</span>`;
+});
+</script>
+</body>
+</html>
