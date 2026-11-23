@@ -1,0 +1,110 @@
+[
+  {
+    "request_id": 1,
+    "alert_id": "ALT-2026-000001",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 2,
+    "alert_id": "ALT-2026-000005",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 3,
+    "alert_id": "ALT-2026-000009",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 4,
+    "alert_id": "ALT-2026-000007",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 5,
+    "alert_id": "ALT-2026-000003",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 6,
+    "alert_id": "ALT-2026-000003",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 7,
+    "alert_id": "ALT-2026-000002",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force resets for targeted accounts",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 8,
+    "alert_id": "ALT-2026-000008",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 9,
+    "alert_id": "ALT-2026-000006",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 10,
+    "alert_id": "ALT-2026-000006",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 11,
+    "alert_id": "ALT-2026-000004",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 12,
+    "alert_id": "ALT-2026-000004",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  }
+]

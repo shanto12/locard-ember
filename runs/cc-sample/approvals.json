@@ -1,0 +1,2387 @@
+[
+  {
+    "request_id": 1,
+    "alert_id": "ALT-2026-000136",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable the stale account immediately",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 2,
+    "alert_id": "ALT-2026-000136",
+    "action": "delete_account",
+    "tier": 2,
+    "reason": "Remove the terminated employee's account after HR confirms",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 3,
+    "alert_id": "ALT-2026-000090",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "In scope for the authorised pentest \u2014 track findings, do not page IR",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 4,
+    "alert_id": "ALT-2026-000144",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 5,
+    "alert_id": "ALT-2026-000057",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 6,
+    "alert_id": "ALT-2026-000057",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 7,
+    "alert_id": "ALT-2026-000143",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Contain the compromised account",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 8,
+    "alert_id": "ALT-2026-000143",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a credential reset on recovery",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 9,
+    "alert_id": "ALT-2026-000063",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 10,
+    "alert_id": "ALT-2026-000179",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force resets for targeted accounts",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 11,
+    "alert_id": "ALT-2026-000137",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 12,
+    "alert_id": "ALT-2026-000137",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 13,
+    "alert_id": "ALT-2026-000060",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 14,
+    "alert_id": "ALT-2026-000124",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 15,
+    "alert_id": "ALT-2026-000128",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 16,
+    "alert_id": "ALT-2026-000128",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 17,
+    "alert_id": "ALT-2026-000036",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 18,
+    "alert_id": "ALT-2026-000037",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 19,
+    "alert_id": "ALT-2026-000021",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Legitimate backup mechanics tripped the heuristic",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 20,
+    "alert_id": "ALT-2026-000050",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "In scope for the authorised pentest \u2014 track findings, do not page IR",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 21,
+    "alert_id": "ALT-2026-000196",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 22,
+    "alert_id": "ALT-2026-000104",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 23,
+    "alert_id": "ALT-2026-000047",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 24,
+    "alert_id": "ALT-2026-000041",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Contain the compromised account",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 25,
+    "alert_id": "ALT-2026-000041",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a credential reset on recovery",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 26,
+    "alert_id": "ALT-2026-000126",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 27,
+    "alert_id": "ALT-2026-000004",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable the escalated account pending investigation",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 28,
+    "alert_id": "ALT-2026-000156",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 29,
+    "alert_id": "ALT-2026-000156",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 30,
+    "alert_id": "ALT-2026-000065",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Block the tunnelling domain at the resolver/egress",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 31,
+    "alert_id": "ALT-2026-000130",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Legitimate backup mechanics tripped the heuristic",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 32,
+    "alert_id": "ALT-2026-000197",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 33,
+    "alert_id": "ALT-2026-000197",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 34,
+    "alert_id": "ALT-2026-000070",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 35,
+    "alert_id": "ALT-2026-000070",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 36,
+    "alert_id": "ALT-2026-000094",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 37,
+    "alert_id": "ALT-2026-000192",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "EICAR test file \u2014 no malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 38,
+    "alert_id": "ALT-2026-000180",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 39,
+    "alert_id": "ALT-2026-000180",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 40,
+    "alert_id": "ALT-2026-000079",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 41,
+    "alert_id": "ALT-2026-000165",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 42,
+    "alert_id": "ALT-2026-000165",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 43,
+    "alert_id": "ALT-2026-000012",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Block the tunnelling domain at the resolver/egress",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 44,
+    "alert_id": "ALT-2026-000157",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 45,
+    "alert_id": "ALT-2026-000157",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 46,
+    "alert_id": "ALT-2026-000033",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 47,
+    "alert_id": "ALT-2026-000033",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 48,
+    "alert_id": "ALT-2026-000059",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "EICAR test file \u2014 no malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 49,
+    "alert_id": "ALT-2026-000056",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 50,
+    "alert_id": "ALT-2026-000135",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Legitimate backup mechanics tripped the heuristic",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 51,
+    "alert_id": "ALT-2026-000071",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 52,
+    "alert_id": "ALT-2026-000096",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Successful sign-ins indicate likely compromise",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 53,
+    "alert_id": "ALT-2026-000096",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force resets for targeted accounts",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 54,
+    "alert_id": "ALT-2026-000029",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 55,
+    "alert_id": "ALT-2026-000029",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 56,
+    "alert_id": "ALT-2026-000025",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 57,
+    "alert_id": "ALT-2026-000160",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "In scope for the authorised pentest \u2014 track findings, do not page IR",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 58,
+    "alert_id": "ALT-2026-000115",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Contain the compromised account",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 59,
+    "alert_id": "ALT-2026-000115",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a credential reset on recovery",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 60,
+    "alert_id": "ALT-2026-000154",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 61,
+    "alert_id": "ALT-2026-000154",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 62,
+    "alert_id": "ALT-2026-000039",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Vendor updater, badly packaged but genuine",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 63,
+    "alert_id": "ALT-2026-000088",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 64,
+    "alert_id": "ALT-2026-000017",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "In scope for the authorised pentest \u2014 track findings, do not page IR",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 65,
+    "alert_id": "ALT-2026-000031",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 66,
+    "alert_id": "ALT-2026-000188",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 67,
+    "alert_id": "ALT-2026-000020",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force resets for targeted accounts",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 68,
+    "alert_id": "ALT-2026-000019",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Contain the compromised account",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 69,
+    "alert_id": "ALT-2026-000019",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a credential reset on recovery",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 70,
+    "alert_id": "ALT-2026-000177",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Expected monthly patching behaviour",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 71,
+    "alert_id": "ALT-2026-000121",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 72,
+    "alert_id": "ALT-2026-000084",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 73,
+    "alert_id": "ALT-2026-000084",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 74,
+    "alert_id": "ALT-2026-000014",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Contain the compromised account",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 75,
+    "alert_id": "ALT-2026-000014",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a credential reset on recovery",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 76,
+    "alert_id": "ALT-2026-000159",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 77,
+    "alert_id": "ALT-2026-000159",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 78,
+    "alert_id": "ALT-2026-000112",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Expected monthly patching behaviour",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 79,
+    "alert_id": "ALT-2026-000028",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 80,
+    "alert_id": "ALT-2026-000028",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 81,
+    "alert_id": "ALT-2026-000046",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 82,
+    "alert_id": "ALT-2026-000098",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 83,
+    "alert_id": "ALT-2026-000194",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 84,
+    "alert_id": "ALT-2026-000198",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 85,
+    "alert_id": "ALT-2026-000138",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "EICAR test file \u2014 no malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 86,
+    "alert_id": "ALT-2026-000164",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 87,
+    "alert_id": "ALT-2026-000162",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Expected monthly patching behaviour",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 88,
+    "alert_id": "ALT-2026-000146",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 89,
+    "alert_id": "ALT-2026-000146",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 90,
+    "alert_id": "ALT-2026-000045",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 91,
+    "alert_id": "ALT-2026-000187",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Expected monthly patching behaviour",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 92,
+    "alert_id": "ALT-2026-000149",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Vendor updater, badly packaged but genuine",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 93,
+    "alert_id": "ALT-2026-000123",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 94,
+    "alert_id": "ALT-2026-000123",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 95,
+    "alert_id": "ALT-2026-000132",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 96,
+    "alert_id": "ALT-2026-000189",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "EICAR test file \u2014 no malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 97,
+    "alert_id": "ALT-2026-000176",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 98,
+    "alert_id": "ALT-2026-000191",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Expected monthly patching behaviour",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 99,
+    "alert_id": "ALT-2026-000166",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Legitimate backup mechanics tripped the heuristic",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 100,
+    "alert_id": "ALT-2026-000085",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the source workstation",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 101,
+    "alert_id": "ALT-2026-000085",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Rotate the compromised credentials",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 102,
+    "alert_id": "ALT-2026-000113",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force resets for targeted accounts",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 103,
+    "alert_id": "ALT-2026-000163",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "In scope for the authorised pentest \u2014 track findings, do not page IR",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 104,
+    "alert_id": "ALT-2026-000114",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 105,
+    "alert_id": "ALT-2026-000114",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 106,
+    "alert_id": "ALT-2026-000042",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 107,
+    "alert_id": "ALT-2026-000061",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the source workstation",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 108,
+    "alert_id": "ALT-2026-000061",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Rotate the compromised credentials",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 109,
+    "alert_id": "ALT-2026-000099",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 110,
+    "alert_id": "ALT-2026-000099",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 111,
+    "alert_id": "ALT-2026-000120",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Vendor updater, badly packaged but genuine",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 112,
+    "alert_id": "ALT-2026-000053",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 113,
+    "alert_id": "ALT-2026-000053",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 114,
+    "alert_id": "ALT-2026-000013",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 115,
+    "alert_id": "ALT-2026-000052",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 116,
+    "alert_id": "ALT-2026-000190",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Expected monthly patching behaviour",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 117,
+    "alert_id": "ALT-2026-000043",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the source workstation",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 118,
+    "alert_id": "ALT-2026-000043",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Rotate the compromised credentials",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 119,
+    "alert_id": "ALT-2026-000167",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 120,
+    "alert_id": "ALT-2026-000167",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 121,
+    "alert_id": "ALT-2026-000032",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Successful sign-ins indicate likely compromise",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 122,
+    "alert_id": "ALT-2026-000032",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force resets for targeted accounts",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 123,
+    "alert_id": "ALT-2026-000006",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 124,
+    "alert_id": "ALT-2026-000095",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 125,
+    "alert_id": "ALT-2026-000040",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 126,
+    "alert_id": "ALT-2026-000186",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 127,
+    "alert_id": "ALT-2026-000186",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 128,
+    "alert_id": "ALT-2026-000103",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "In scope for the authorised pentest \u2014 track findings, do not page IR",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 129,
+    "alert_id": "ALT-2026-000062",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation pending IR review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 130,
+    "alert_id": "ALT-2026-000027",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Expected monthly patching behaviour",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 131,
+    "alert_id": "ALT-2026-000117",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Vendor updater, badly packaged but genuine",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 132,
+    "alert_id": "ALT-2026-000148",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation pending IR review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 133,
+    "alert_id": "ALT-2026-000173",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 134,
+    "alert_id": "ALT-2026-000087",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable the stale account immediately",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 135,
+    "alert_id": "ALT-2026-000087",
+    "action": "delete_account",
+    "tier": 2,
+    "reason": "Remove the terminated employee's account after HR confirms",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 136,
+    "alert_id": "ALT-2026-000139",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 137,
+    "alert_id": "ALT-2026-000119",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 138,
+    "alert_id": "ALT-2026-000072",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "EICAR test file \u2014 no malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 139,
+    "alert_id": "ALT-2026-000067",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Contain the compromised account",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 140,
+    "alert_id": "ALT-2026-000067",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a credential reset on recovery",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 141,
+    "alert_id": "ALT-2026-000142",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Expected monthly patching behaviour",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 142,
+    "alert_id": "ALT-2026-000109",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 143,
+    "alert_id": "ALT-2026-000109",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 144,
+    "alert_id": "ALT-2026-000092",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 145,
+    "alert_id": "ALT-2026-000092",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 146,
+    "alert_id": "ALT-2026-000141",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 147,
+    "alert_id": "ALT-2026-000150",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Contain the compromised account",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 148,
+    "alert_id": "ALT-2026-000150",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a credential reset on recovery",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 149,
+    "alert_id": "ALT-2026-000152",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable the stale account immediately",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 150,
+    "alert_id": "ALT-2026-000152",
+    "action": "delete_account",
+    "tier": 2,
+    "reason": "Remove the terminated employee's account after HR confirms",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 151,
+    "alert_id": "ALT-2026-000080",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force resets for targeted accounts",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 152,
+    "alert_id": "ALT-2026-000073",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 153,
+    "alert_id": "ALT-2026-000073",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 154,
+    "alert_id": "ALT-2026-000127",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 155,
+    "alert_id": "ALT-2026-000127",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 156,
+    "alert_id": "ALT-2026-000118",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Legitimate backup mechanics tripped the heuristic",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 157,
+    "alert_id": "ALT-2026-000077",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 158,
+    "alert_id": "ALT-2026-000035",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 159,
+    "alert_id": "ALT-2026-000035",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 160,
+    "alert_id": "ALT-2026-000185",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 161,
+    "alert_id": "ALT-2026-000155",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 162,
+    "alert_id": "ALT-2026-000147",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 163,
+    "alert_id": "ALT-2026-000171",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 164,
+    "alert_id": "ALT-2026-000107",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 165,
+    "alert_id": "ALT-2026-000158",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Vendor updater, badly packaged but genuine",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 166,
+    "alert_id": "ALT-2026-000003",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 167,
+    "alert_id": "ALT-2026-000003",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 168,
+    "alert_id": "ALT-2026-000074",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 169,
+    "alert_id": "ALT-2026-000074",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 170,
+    "alert_id": "ALT-2026-000193",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 171,
+    "alert_id": "ALT-2026-000193",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 172,
+    "alert_id": "ALT-2026-000106",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 173,
+    "alert_id": "ALT-2026-000106",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 174,
+    "alert_id": "ALT-2026-000110",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Expected monthly patching behaviour",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 175,
+    "alert_id": "ALT-2026-000034",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Contain the compromised account",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 176,
+    "alert_id": "ALT-2026-000034",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a credential reset on recovery",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 177,
+    "alert_id": "ALT-2026-000051",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force resets for targeted accounts",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 178,
+    "alert_id": "ALT-2026-000183",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable the escalated account pending investigation",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 179,
+    "alert_id": "ALT-2026-000030",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 180,
+    "alert_id": "ALT-2026-000049",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Vendor updater, badly packaged but genuine",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 181,
+    "alert_id": "ALT-2026-000081",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 182,
+    "alert_id": "ALT-2026-000054",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 183,
+    "alert_id": "ALT-2026-000024",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 184,
+    "alert_id": "ALT-2026-000024",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 185,
+    "alert_id": "ALT-2026-000129",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 186,
+    "alert_id": "ALT-2026-000038",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 187,
+    "alert_id": "ALT-2026-000182",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 188,
+    "alert_id": "ALT-2026-000184",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the source workstation",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 189,
+    "alert_id": "ALT-2026-000184",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Rotate the compromised credentials",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 190,
+    "alert_id": "ALT-2026-000172",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation pending IR review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 191,
+    "alert_id": "ALT-2026-000140",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Expected monthly patching behaviour",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 192,
+    "alert_id": "ALT-2026-000131",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 193,
+    "alert_id": "ALT-2026-000181",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 194,
+    "alert_id": "ALT-2026-000133",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 195,
+    "alert_id": "ALT-2026-000200",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 196,
+    "alert_id": "ALT-2026-000200",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 197,
+    "alert_id": "ALT-2026-000199",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 198,
+    "alert_id": "ALT-2026-000100",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable the escalated account pending investigation",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 199,
+    "alert_id": "ALT-2026-000134",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 200,
+    "alert_id": "ALT-2026-000134",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 201,
+    "alert_id": "ALT-2026-000108",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 202,
+    "alert_id": "ALT-2026-000048",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 203,
+    "alert_id": "ALT-2026-000083",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 204,
+    "alert_id": "ALT-2026-000083",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 205,
+    "alert_id": "ALT-2026-000011",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Legitimate backup mechanics tripped the heuristic",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 206,
+    "alert_id": "ALT-2026-000175",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Contain the compromised account",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 207,
+    "alert_id": "ALT-2026-000175",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a credential reset on recovery",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 208,
+    "alert_id": "ALT-2026-000026",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 209,
+    "alert_id": "ALT-2026-000075",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Contain the compromised account",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 210,
+    "alert_id": "ALT-2026-000075",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a credential reset on recovery",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 211,
+    "alert_id": "ALT-2026-000044",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 212,
+    "alert_id": "ALT-2026-000068",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 213,
+    "alert_id": "ALT-2026-000170",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "EICAR test file \u2014 no malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 214,
+    "alert_id": "ALT-2026-000069",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable the stale account immediately",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 215,
+    "alert_id": "ALT-2026-000069",
+    "action": "delete_account",
+    "tier": 2,
+    "reason": "Remove the terminated employee's account after HR confirms",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 216,
+    "alert_id": "ALT-2026-000093",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Vendor updater, badly packaged but genuine",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 217,
+    "alert_id": "ALT-2026-000022",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 218,
+    "alert_id": "ALT-2026-000022",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 219,
+    "alert_id": "ALT-2026-000101",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 220,
+    "alert_id": "ALT-2026-000058",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 221,
+    "alert_id": "ALT-2026-000005",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 222,
+    "alert_id": "ALT-2026-000005",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 223,
+    "alert_id": "ALT-2026-000007",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 224,
+    "alert_id": "ALT-2026-000066",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Vendor updater, badly packaged but genuine",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 225,
+    "alert_id": "ALT-2026-000086",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable the escalated account pending investigation",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 226,
+    "alert_id": "ALT-2026-000125",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "In scope for the authorised pentest \u2014 track findings, do not page IR",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 227,
+    "alert_id": "ALT-2026-000168",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 228,
+    "alert_id": "ALT-2026-000168",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 229,
+    "alert_id": "ALT-2026-000169",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 230,
+    "alert_id": "ALT-2026-000018",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the source workstation",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 231,
+    "alert_id": "ALT-2026-000018",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Rotate the compromised credentials",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 232,
+    "alert_id": "ALT-2026-000078",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Vendor updater, badly packaged but genuine",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 233,
+    "alert_id": "ALT-2026-000102",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 234,
+    "alert_id": "ALT-2026-000009",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 235,
+    "alert_id": "ALT-2026-000023",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "In scope for the authorised pentest \u2014 track findings, do not page IR",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 236,
+    "alert_id": "ALT-2026-000122",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 237,
+    "alert_id": "ALT-2026-000064",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "EICAR test file \u2014 no malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 238,
+    "alert_id": "ALT-2026-000111",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 239,
+    "alert_id": "ALT-2026-000015",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 240,
+    "alert_id": "ALT-2026-000015",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 241,
+    "alert_id": "ALT-2026-000082",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 242,
+    "alert_id": "ALT-2026-000001",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Legitimate backup mechanics tripped the heuristic",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 243,
+    "alert_id": "ALT-2026-000161",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 244,
+    "alert_id": "ALT-2026-000195",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 245,
+    "alert_id": "ALT-2026-000002",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 246,
+    "alert_id": "ALT-2026-000055",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable the escalated account pending investigation",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 247,
+    "alert_id": "ALT-2026-000076",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 248,
+    "alert_id": "ALT-2026-000076",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 249,
+    "alert_id": "ALT-2026-000091",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Block the tunnelling domain at the resolver/egress",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 250,
+    "alert_id": "ALT-2026-000153",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 251,
+    "alert_id": "ALT-2026-000153",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 252,
+    "alert_id": "ALT-2026-000116",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 253,
+    "alert_id": "ALT-2026-000116",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 254,
+    "alert_id": "ALT-2026-000178",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 255,
+    "alert_id": "ALT-2026-000097",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 256,
+    "alert_id": "ALT-2026-000010",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 257,
+    "alert_id": "ALT-2026-000010",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 258,
+    "alert_id": "ALT-2026-000145",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Expected monthly patching behaviour",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 259,
+    "alert_id": "ALT-2026-000089",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Legitimate backup mechanics tripped the heuristic",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 260,
+    "alert_id": "ALT-2026-000016",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 261,
+    "alert_id": "ALT-2026-000008",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 262,
+    "alert_id": "ALT-2026-000151",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable the stale account immediately",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 263,
+    "alert_id": "ALT-2026-000151",
+    "action": "delete_account",
+    "tier": 2,
+    "reason": "Remove the terminated employee's account after HR confirms",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 264,
+    "alert_id": "ALT-2026-000174",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 265,
+    "alert_id": "ALT-2026-000105",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  }
+]

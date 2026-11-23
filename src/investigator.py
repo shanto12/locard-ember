@@ -34,7 +34,26 @@ max — the largest hidden cost in a naive integration. Every call therefore
 runs at an explicit effort from :data:`EFFORT_LEVELS`. The pipeline
 defaults to the lowest effort for the bulk pass; a bounced verdict is
 retried one effort level up (cheap insurance, spent only on the calls that
-need it). cost_trace accounts spend per effort level.
+need it). cost_trace accounts spend per effort level. An unset effort is
+impossible by construction: ``Transport.complete`` takes ``effort`` as a
+required argument, both transports validate it against the ladder, and
+``"none"`` — which the API rejects with HTTP 400 — is refused locally
+before any request is built.
+
+Structured output: verdicts are requested under a strict JSON Schema
+(:data:`VERDICT_JSON_SCHEMA`, ``response_format`` with ``strict: true`` —
+constrained decoding, not prompt-only JSON, which Meta's own docs record
+failing in the wild). The deterministic verifier remains the second,
+independent guarantee, and it also validates the arguments of every tool
+call the model emitted before any of them execute.
+
+Preflight + caching: before each turn the investigator prices the request
+through the transport's token-count preflight (Meta's
+``POST /v1/responses/input_tokens`` shape — the real tokenizer, tool
+definitions included) and records the count in the trace, so a turn that
+would cross the 200K tier is visible before it is billed. All calls share
+one stable :data:`PROMPT_CACHE_KEY` fleet-wide so the shared prompt prefix
+caches at the highest rate.
 """
 
 from __future__ import annotations
@@ -62,6 +81,74 @@ def escalate_effort(effort: str) -> str:
     """One step up the effort ladder (capped at the top)."""
     idx = EFFORT_LEVELS.index(effort) if effort in EFFORT_LEVELS else 0
     return EFFORT_LEVELS[min(idx + 1, len(EFFORT_LEVELS) - 1)]
+
+# One stable prompt-cache key for the whole fleet: the system prompt and
+# tool definitions are a shared prefix across every call, and a single
+# stable key maximises prefix-cache hits (per-request keys would lower
+# the hit rate). Every transport instance defaults to this key.
+PROMPT_CACHE_KEY = "locard-ember-investigator-v1"
+
+# The strict JSON Schema for verdicts, sent as response_format with
+# strict: true (constrained decoding). Strict-subset discipline: root
+# object, EVERY property required, additionalProperties: false at every
+# level. Citation "source" is required-but-nullable — null means the
+# claim rests on the alert itself; "tool:<name>" means a tool result.
+# Citation "value" is the one open slot: cited values are scalars (or a
+# list of scalar shares/fields), enumerated via anyOf.
+VERDICT_JSON_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "alert_id": {"type": "string"},
+        "label": {"type": "string",
+                  "enum": ["true_positive", "false_positive", "benign_positive"]},
+        "severity": {"type": "string",
+                     "enum": ["critical", "high", "medium", "low"]},
+        "summary": {"type": "string"},
+        "claims": {
+            "type": "array", "minItems": 1,
+            "items": {
+                "type": "object",
+                "properties": {
+                    "claim": {"type": "string"},
+                    "citation": {
+                        "type": "object",
+                        "properties": {
+                            "field": {"type": "string"},
+                            "value": {"anyOf": [
+                                {"type": "string"}, {"type": "number"},
+                                {"type": "boolean"}, {"type": "null"},
+                                {"type": "array", "items": {"type": "string"}},
+                            ]},
+                            "source": {"type": ["string", "null"]},
+                        },
+                        "required": ["field", "value", "source"],
+                        "additionalProperties": False,
+                    },
+                },
+                "required": ["claim", "citation"],
+                "additionalProperties": False,
+            },
+        },
+        "recommended_actions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "action": {"type": "string", "enum": [
+                        "close_alert", "tag_asset", "isolate_host",
+                        "disable_user", "reset_password", "block_domain_egress",
+                        "wipe_host", "delete_account"]},
+                    "reason": {"type": "string"},
+                },
+                "required": ["action", "reason"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["alert_id", "label", "severity", "summary", "claims",
+                 "recommended_actions"],
+    "additionalProperties": False,
+}
 
 # The verdict the investigator must return (JSON, validated in parse_verdict):
 VERDICT_SCHEMA = {
@@ -189,13 +276,26 @@ class Transport(Protocol):
     the Chat Completions message list (user / assistant / tool roles);
     ``tools`` is the function-spec list from tools.TOOL_SPECS, or None when
     tool-calling is disabled.
+
+    ``effort`` is a REQUIRED argument — there is deliberately no default
+    anywhere in the transport layer, because the API's own default is
+    "max", the most expensive setting. ``response_schema``, when given, is
+    a strict JSON Schema the response content must satisfy.
+    ``count_tokens`` prices a request before it is sent (Meta's
+    input_tokens preflight shape on the real transport; an estimate on
+    the stub).
     """
 
     name: str
 
     def complete(self, *, system: str, messages: list[dict],
-                 effort: str = DEFAULT_EFFORT,
-                 tools: list[dict] | None = None) -> TransportResult:
+                 effort: str,
+                 tools: list[dict] | None = None,
+                 response_schema: dict | None = None) -> TransportResult:
+        ...
+
+    def count_tokens(self, *, system: str, messages: list[dict],
+                     tools: list[dict] | None = None) -> int:
         ...
 
 
@@ -211,12 +311,19 @@ class MetaModelTransport:
     tokens are read back from ``usage.completion_tokens_details`` when the
     API reports them. Field names to confirm against the live API on first
     contact — the same standing caveat as the cached-token fields.
+
+    Every request carries the fleet-wide ``prompt_cache_key`` and, when a
+    response schema is supplied, a strict ``response_format`` (constrained
+    decoding for verdicts). The effort is validated locally before any
+    request is built: an unlisted value — above all ``"none"``, which the
+    API rejects with HTTP 400 — never leaves this process.
     """
 
     name = "meta-model-api"
 
     def __init__(self, *, api_key: str | None = None, base_url: str = API_BASE,
-                 model: str = MODEL_ID, timeout: float = 60.0):
+                 model: str = MODEL_ID, timeout: float = 60.0,
+                 prompt_cache_key: str = PROMPT_CACHE_KEY):
         self.api_key = api_key or os.environ.get("META_MODEL_API_KEY")
         if not self.api_key:
             raise RuntimeError(
@@ -226,21 +333,19 @@ class MetaModelTransport:
         self.base_url = base_url.rstrip("/")
         self.model = model
         self.timeout = timeout
+        self.prompt_cache_key = prompt_cache_key
 
-    def complete(self, *, system: str, messages: list[dict],
-                 effort: str = DEFAULT_EFFORT,
-                 tools: list[dict] | None = None) -> TransportResult:
-        body = {
-            "model": self.model,
-            "messages": [{"role": "system", "content": system}, *messages],
-            "temperature": 0,
-            "reasoning_effort": effort,
-        }
-        if tools:
-            body["tools"] = tools
-            body["tool_choice"] = "auto"
+    @staticmethod
+    def _check_effort(effort: str) -> None:
+        if effort not in EFFORT_LEVELS:
+            raise ValueError(
+                f"invalid reasoning effort {effort!r}: must be one of "
+                f"{EFFORT_LEVELS} ('none' returns HTTP 400 on the API; an "
+                "unset effort defaults to 'max' — neither may ship)")
+
+    def _post(self, path: str, body: dict) -> dict:
         req = urllib.request.Request(
-            f"{self.base_url}/chat/completions",
+            f"{self.base_url}{path}",
             data=json.dumps(body).encode("utf-8"),
             headers={
                 "Authorization": f"Bearer {self.api_key}",
@@ -249,18 +354,48 @@ class MetaModelTransport:
             method="POST",
         )
         with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
+            return json.loads(resp.read().decode("utf-8"))
+
+    def complete(self, *, system: str, messages: list[dict],
+                 effort: str,
+                 tools: list[dict] | None = None,
+                 response_schema: dict | None = None) -> TransportResult:
+        self._check_effort(effort)
+        body = {
+            "model": self.model,
+            "messages": [{"role": "system", "content": system}, *messages],
+            "temperature": 0,
+            "reasoning_effort": effort,
+            "prompt_cache_key": self.prompt_cache_key,
+        }
+        if tools:
+            body["tools"] = tools
+            body["tool_choice"] = "auto"
+        if response_schema is not None:
+            body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": "locard_verdict",
+                    "strict": True,
+                    "schema": response_schema,
+                },
+            }
+        payload = self._post("/chat/completions", body)
         message = payload["choices"][0]["message"]
         tool_calls = []
         for raw in message.get("tool_calls") or []:
             fn = raw.get("function", {}) or {}
             try:
                 arguments = json.loads(fn.get("arguments") or "{}")
+                if not isinstance(arguments, dict):
+                    arguments = {"_unparseable_arguments": fn.get("arguments")}
             except json.JSONDecodeError:
-                arguments = {}
+                # Keep the raw text visible so argument validation can
+                # reject the call instead of executing a silent {}.
+                arguments = {"_unparseable_arguments": fn.get("arguments")}
             tool_calls.append(ToolCall(
                 id=str(raw.get("id") or ""), name=str(fn.get("name") or ""),
-                arguments=arguments if isinstance(arguments, dict) else {},
+                arguments=arguments,
             ))
         usage = payload.get("usage", {})
         details = usage.get("prompt_tokens_details", {}) or {}
@@ -274,6 +409,32 @@ class MetaModelTransport:
             effort=effort,
             tool_calls=tool_calls,
         )
+
+    def count_tokens(self, *, system: str, messages: list[dict],
+                     tools: list[dict] | None = None) -> int:
+        """Price a request before sending it: Meta's token-count preflight
+        (POST /v1/responses/input_tokens), which renders the request with
+        the real tokenizer — system prompt, accumulated conversation (tool
+        turns included), and tool definitions included. This is the count
+        the 200K tier will be judged against, so it is the only defensible
+        preflight number. Response field name to confirm on first live
+        contact, like the usage fields."""
+        body: dict = {
+            "model": self.model,
+            "instructions": system,
+            "input": [
+                {"role": m.get("role"), "content": str(m.get("content") or "")}
+                for m in messages
+            ],
+        }
+        if tools:
+            body["tools"] = tools
+        payload = self._post("/responses/input_tokens", body)
+        if "input_tokens" not in payload:
+            raise KeyError(
+                f"token-count response carries no 'input_tokens' field "
+                f"(keys: {sorted(payload)})")
+        return int(payload["input_tokens"])
 
 
 def _estimate_tokens(text: str) -> int:
@@ -311,9 +472,21 @@ class StubTransport:
 
     name = "stub"
 
+    # Parity with the real transport: the stub "uses" the same fleet-wide
+    # cache key (there is no cache offline; the attribute documents that
+    # the key is a property of the fleet, not of one worker).
+    prompt_cache_key = PROMPT_CACHE_KEY
+
     def complete(self, *, system: str, messages: list[dict],
-                 effort: str = DEFAULT_EFFORT,
-                 tools: list[dict] | None = None) -> TransportResult:
+                 effort: str,
+                 tools: list[dict] | None = None,
+                 response_schema: dict | None = None) -> TransportResult:
+        # Same effort discipline as the real transport: an unlisted effort
+        # (including "none") is refused, never silently mapped.
+        if effort not in EFFORT_LEVELS:
+            raise ValueError(
+                f"invalid reasoning effort {effort!r}: must be one of "
+                f"{EFFORT_LEVELS}")
         alert = _alert_from_messages(messages)
         tool_results = _tool_results_from_messages(messages)
         # The system prompt is a shared prefix across calls; model it as
@@ -322,7 +495,7 @@ class StubTransport:
             _estimate_tokens(str(m.get("content") or "")) for m in messages
         )
         cached = _estimate_tokens(system)
-        share = _REASONING_SHARE.get(effort, _REASONING_SHARE[DEFAULT_EFFORT])
+        share = _REASONING_SHARE[effort]
 
         if tools and not tool_results:
             calls = _stub_tool_calls(alert)
@@ -350,6 +523,19 @@ class StubTransport:
             cached_input_tokens=cached, reasoning_tokens=reasoning,
             effort=effort,
         )
+
+    def count_tokens(self, *, system: str, messages: list[dict],
+                     tools: list[dict] | None = None) -> int:
+        """Stub preflight: the same ~4 chars/token estimate the stub bills
+        with, over the system prompt, the full conversation, and the tool
+        definitions — so preflight-vs-billed comparisons in stub mode are
+        apples-to-apples. (The real transport asks the API's tokenizer.)"""
+        total = _estimate_tokens(system) + sum(
+            _estimate_tokens(str(m.get("content") or "")) for m in messages
+        )
+        if tools:
+            total += _estimate_tokens(json.dumps(tools, sort_keys=True))
+        return total
 
 
 def _alert_from_prompt(user: str) -> dict:
@@ -396,16 +582,27 @@ def _stub_tool_calls(alert: dict) -> list[ToolCall]:
     def add(name: str, arguments: dict):
         calls.append(ToolCall(id=f"stub-call-{len(calls) + 1}", name=name, arguments=arguments))
 
+    # Only schema-valid calls are emitted: a required argument that would
+    # be None (a stuffing alert has no single user; an intel verdict may
+    # have no domain/IP indicator) means the call is skipped, exactly as
+    # a well-behaved client under strict tool schemas behaves. (The
+    # validate-before-execute pass caught an earlier version of this
+    # harness emitting null required arguments on 14 of 200 sample
+    # alerts — the refusal machinery works; the harness now does too.)
     if intel.get("ioc_match") or str(intel.get("verdict") or "no_match") != "no_match":
-        add("threat_intel_check", {"indicator": alert.get("domain") or alert.get("src_ip")})
+        indicator = alert.get("domain") or alert.get("src_ip")
+        if indicator:
+            add("threat_intel_check", {"indicator": indicator})
     if net.get("asset_inventory_note"):
         add("lookup_asset", {"ip": alert.get("src_ip")})
     elif str(alert.get("host") or "").startswith("SRV-"):
         add("lookup_asset", {"host": alert.get("host")})
-    if any(k in auth for k in ("travel_record_on_file", "hr_status", "change_ticket",
-                               "actor_is_admin", "action")):
+    if alert.get("user") and any(k in auth for k in ("travel_record_on_file", "hr_status",
+                                                    "change_ticket", "actor_is_admin",
+                                                    "action")):
         add("lookup_identity", {"user": alert.get("user")})
-    if auth.get("failed_attempts") is not None or auth.get("distinct_users_targeted") is not None:
+    if alert.get("user") and (auth.get("failed_attempts") is not None
+                              or auth.get("distinct_users_targeted") is not None):
         add("recent_auth_events", {"user": alert.get("user")})
     return calls[:3]
 
@@ -731,6 +928,7 @@ class InvestigationResult:
     parse_error: str | None = None
     tool_calls_made: list[dict] = field(default_factory=list)   # name/arguments/result per call
     tool_results: dict = field(default_factory=dict)            # tool name -> [result, ...]
+    tool_arg_errors: list[str] = field(default_factory=list)    # schema-invalid tool calls, refused pre-execution
     effort_final: str = DEFAULT_EFFORT            # effort of the last attempt
 
 
@@ -741,7 +939,7 @@ MAX_TOOL_ROUNDS = 4
 
 
 def investigate(alert: dict, *, transport: Transport, trace=None,
-                max_attempts: int = 2, effort: str = DEFAULT_EFFORT,
+                max_attempts: int = 2, effort: str,
                 use_tools: bool = True) -> InvestigationResult:
     """Investigate one alert end to end through the given transport.
 
@@ -754,7 +952,21 @@ def investigate(alert: dict, *, transport: Transport, trace=None,
     verifier's reasons appended, at one reasoning-effort level higher. A
     verdict that still fails is returned as "unverifiable" — the caller
     escalates it to humans; it is never shipped as a good verdict.
+
+    ``effort`` is required: the caller must choose the bulk-pass effort
+    explicitly (the pipeline's choice is "minimal"), because the API's
+    own default is "max". Before every turn the request is priced through
+    the transport's token-count preflight and the count is logged with
+    the call. Tool calls are validated against their schemas BEFORE
+    execution (tools.validate_tool_call): an invalid call is never run —
+    the model gets the error back as the tool result — and the verifier
+    re-validates the attempt's calls, so evidence fetched by a malformed
+    call cannot carry a verdict.
     """
+    assert effort in EFFORT_LEVELS, (
+        f"investigate() requires an explicit effort from {EFFORT_LEVELS}, "
+        f"got {effort!r} — an unset effort would run at the API's 'max' "
+        "default")
     messages: list[dict] = [{"role": "user", "content": build_prompt(alert)}]
     result = InvestigationResult(
         alert_id=alert.get("alert_id"), status="unverifiable",
@@ -768,11 +980,18 @@ def investigate(alert: dict, *, transport: Transport, trace=None,
         result.effort_final = current_effort
         verdict = None
         parse_error = None
+        attempt_calls: list[dict] = []   # this attempt's calls, for the verifier
 
         for round_no in range(MAX_TOOL_ROUNDS + 1):
+            # Price the turn before sending it (real tokenizer on the
+            # live transport): the count includes the accumulated tool
+            # history, which is exactly what the 200K tier counts.
+            preflight = transport.count_tokens(
+                system=SYSTEM_PROMPT, messages=messages, tools=tool_specs)
             response = transport.complete(
                 system=SYSTEM_PROMPT, messages=messages,
                 effort=current_effort, tools=tool_specs,
+                response_schema=VERDICT_JSON_SCHEMA,
             )
             if trace is not None:
                 if round_no > 0:
@@ -790,6 +1009,8 @@ def investigate(alert: dict, *, transport: Transport, trace=None,
                     cached_input_tokens=response.cached_input_tokens,
                     effort=current_effort,
                     reasoning_tokens=response.reasoning_tokens,
+                    turn=round_no,
+                    preflight_tokens=preflight,
                 )
             if response.tool_calls:
                 messages.append({
@@ -803,14 +1024,26 @@ def investigate(alert: dict, *, transport: Transport, trace=None,
                     ],
                 })
                 for call in response.tool_calls:
-                    try:
-                        tool_result = tools_mod.execute(alert, call.name, call.arguments)
-                    except ValueError as exc:
-                        tool_result = {"error": str(exc)}
-                    result.tool_calls_made.append({
-                        "name": call.name, "arguments": call.arguments,
-                        "result": tool_result,
-                    })
+                    # Validate BEFORE execution: a schema-invalid call is
+                    # never run; the model gets the problems back as the
+                    # tool result and can correct itself next turn.
+                    problems = tools_mod.validate_tool_call(call.name, call.arguments)
+                    record = {"name": call.name, "arguments": call.arguments}
+                    if problems:
+                        result.tool_arg_errors.extend(problems)
+                        record["validation_error"] = problems
+                        tool_result = {
+                            "error": "invalid tool call, not executed: "
+                                     + "; ".join(problems),
+                        }
+                    else:
+                        try:
+                            tool_result = tools_mod.execute(alert, call.name, call.arguments)
+                        except ValueError as exc:
+                            tool_result = {"error": str(exc)}
+                    record["result"] = tool_result
+                    result.tool_calls_made.append(record)
+                    attempt_calls.append(record)
                     result.tool_results.setdefault(call.name, []).append(tool_result)
                     messages.append({
                         "role": "tool",
@@ -839,7 +1072,8 @@ def investigate(alert: dict, *, transport: Transport, trace=None,
             continue
 
         result.verdict = verdict
-        report = evidence_mod.verify_verdict(alert, verdict, result.tool_results)
+        report = evidence_mod.verify_verdict(alert, verdict, result.tool_results,
+                                             tool_calls=attempt_calls)
         result.verifications += 1
         result.verification = report
         if report.passed:

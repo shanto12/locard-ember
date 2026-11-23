@@ -1,0 +1,2270 @@
+[
+  {
+    "request_id": 1,
+    "alert_id": "ALT-HO-0127",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 2,
+    "alert_id": "ALT-HO-0081",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 3,
+    "alert_id": "ALT-HO-0092",
+    "action": "manual_review",
+    "tier": 2,
+    "reason": "Verdict unverifiable after retry \u2014 human review required",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 4,
+    "alert_id": "ALT-HO-0188",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 5,
+    "alert_id": "ALT-HO-0188",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 6,
+    "alert_id": "ALT-HO-0096",
+    "action": "manual_review",
+    "tier": 2,
+    "reason": "Verdict unverifiable after retry \u2014 human review required",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 7,
+    "alert_id": "ALT-HO-0176",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 8,
+    "alert_id": "ALT-HO-0161",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 9,
+    "alert_id": "ALT-HO-0034",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 10,
+    "alert_id": "ALT-HO-0123",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 11,
+    "alert_id": "ALT-HO-0108",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 12,
+    "alert_id": "ALT-HO-0179",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 13,
+    "alert_id": "ALT-HO-0105",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 14,
+    "alert_id": "ALT-HO-0130",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 15,
+    "alert_id": "ALT-HO-0113",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 16,
+    "alert_id": "ALT-HO-0113",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 17,
+    "alert_id": "ALT-HO-0187",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 18,
+    "alert_id": "ALT-HO-0187",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 19,
+    "alert_id": "ALT-HO-0049",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 20,
+    "alert_id": "ALT-HO-0049",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 21,
+    "alert_id": "ALT-HO-0020",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 22,
+    "alert_id": "ALT-HO-0095",
+    "action": "manual_review",
+    "tier": 2,
+    "reason": "Verdict unverifiable after retry \u2014 human review required",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 23,
+    "alert_id": "ALT-HO-0181",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 24,
+    "alert_id": "ALT-HO-0181",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 25,
+    "alert_id": "ALT-HO-0038",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 26,
+    "alert_id": "ALT-HO-0121",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 27,
+    "alert_id": "ALT-HO-0003",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 28,
+    "alert_id": "ALT-HO-0122",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 29,
+    "alert_id": "ALT-HO-0164",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 30,
+    "alert_id": "ALT-HO-0014",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 31,
+    "alert_id": "ALT-HO-0158",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 32,
+    "alert_id": "ALT-HO-0074",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 33,
+    "alert_id": "ALT-HO-0030",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 34,
+    "alert_id": "ALT-HO-0112",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 35,
+    "alert_id": "ALT-HO-0112",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 36,
+    "alert_id": "ALT-HO-0059",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 37,
+    "alert_id": "ALT-HO-0059",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 38,
+    "alert_id": "ALT-HO-0198",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 39,
+    "alert_id": "ALT-HO-0006",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 40,
+    "alert_id": "ALT-HO-0143",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 41,
+    "alert_id": "ALT-HO-0143",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 42,
+    "alert_id": "ALT-HO-0093",
+    "action": "manual_review",
+    "tier": 2,
+    "reason": "Verdict unverifiable after retry \u2014 human review required",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 43,
+    "alert_id": "ALT-HO-0051",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 44,
+    "alert_id": "ALT-HO-0051",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 45,
+    "alert_id": "ALT-HO-0016",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 46,
+    "alert_id": "ALT-HO-0041",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 47,
+    "alert_id": "ALT-HO-0109",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 48,
+    "alert_id": "ALT-HO-0109",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 49,
+    "alert_id": "ALT-HO-0024",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 50,
+    "alert_id": "ALT-HO-0149",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 51,
+    "alert_id": "ALT-HO-0088",
+    "action": "manual_review",
+    "tier": 2,
+    "reason": "Verdict unverifiable after retry \u2014 human review required",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 52,
+    "alert_id": "ALT-HO-0005",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 53,
+    "alert_id": "ALT-HO-0083",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 54,
+    "alert_id": "ALT-HO-0013",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 55,
+    "alert_id": "ALT-HO-0011",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 56,
+    "alert_id": "ALT-HO-0189",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 57,
+    "alert_id": "ALT-HO-0189",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 58,
+    "alert_id": "ALT-HO-0193",
+    "action": "manual_review",
+    "tier": 2,
+    "reason": "Verdict unverifiable after retry \u2014 human review required",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 59,
+    "alert_id": "ALT-HO-0009",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 60,
+    "alert_id": "ALT-HO-0120",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 61,
+    "alert_id": "ALT-HO-0120",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 62,
+    "alert_id": "ALT-HO-0126",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 63,
+    "alert_id": "ALT-HO-0076",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 64,
+    "alert_id": "ALT-HO-0052",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 65,
+    "alert_id": "ALT-HO-0052",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 66,
+    "alert_id": "ALT-HO-0094",
+    "action": "manual_review",
+    "tier": 2,
+    "reason": "Verdict unverifiable after retry \u2014 human review required",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 67,
+    "alert_id": "ALT-HO-0118",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 68,
+    "alert_id": "ALT-HO-0118",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 69,
+    "alert_id": "ALT-HO-0197",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 70,
+    "alert_id": "ALT-HO-0102",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 71,
+    "alert_id": "ALT-HO-0045",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 72,
+    "alert_id": "ALT-HO-0115",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 73,
+    "alert_id": "ALT-HO-0115",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 74,
+    "alert_id": "ALT-HO-0201",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 75,
+    "alert_id": "ALT-HO-0090",
+    "action": "manual_review",
+    "tier": 2,
+    "reason": "Verdict unverifiable after retry \u2014 human review required",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 76,
+    "alert_id": "ALT-HO-0018",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 77,
+    "alert_id": "ALT-HO-0087",
+    "action": "manual_review",
+    "tier": 2,
+    "reason": "Verdict unverifiable after retry \u2014 human review required",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 78,
+    "alert_id": "ALT-HO-0027",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 79,
+    "alert_id": "ALT-HO-0194",
+    "action": "manual_review",
+    "tier": 2,
+    "reason": "Verdict unverifiable after retry \u2014 human review required",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 80,
+    "alert_id": "ALT-HO-0196",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Contain the compromised account",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 81,
+    "alert_id": "ALT-HO-0196",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a credential reset on recovery",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 82,
+    "alert_id": "ALT-HO-0185",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 83,
+    "alert_id": "ALT-HO-0185",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 84,
+    "alert_id": "ALT-HO-0117",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 85,
+    "alert_id": "ALT-HO-0117",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 86,
+    "alert_id": "ALT-HO-0141",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 87,
+    "alert_id": "ALT-HO-0141",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 88,
+    "alert_id": "ALT-HO-0124",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 89,
+    "alert_id": "ALT-HO-0199",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 90,
+    "alert_id": "ALT-HO-0072",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 91,
+    "alert_id": "ALT-HO-0156",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 92,
+    "alert_id": "ALT-HO-0098",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 93,
+    "alert_id": "ALT-HO-0114",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 94,
+    "alert_id": "ALT-HO-0114",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 95,
+    "alert_id": "ALT-HO-0104",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 96,
+    "alert_id": "ALT-HO-0086",
+    "action": "manual_review",
+    "tier": 2,
+    "reason": "Verdict unverifiable after retry \u2014 human review required",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 97,
+    "alert_id": "ALT-HO-0035",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 98,
+    "alert_id": "ALT-HO-0190",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 99,
+    "alert_id": "ALT-HO-0190",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 100,
+    "alert_id": "ALT-HO-0183",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 101,
+    "alert_id": "ALT-HO-0183",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 102,
+    "alert_id": "ALT-HO-0100",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 103,
+    "alert_id": "ALT-HO-0133",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 104,
+    "alert_id": "ALT-HO-0133",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 105,
+    "alert_id": "ALT-HO-0007",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 106,
+    "alert_id": "ALT-HO-0001",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 107,
+    "alert_id": "ALT-HO-0061",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 108,
+    "alert_id": "ALT-HO-0152",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 109,
+    "alert_id": "ALT-HO-0055",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 110,
+    "alert_id": "ALT-HO-0055",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 111,
+    "alert_id": "ALT-HO-0173",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 112,
+    "alert_id": "ALT-HO-0160",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 113,
+    "alert_id": "ALT-HO-0168",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 114,
+    "alert_id": "ALT-HO-0169",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 115,
+    "alert_id": "ALT-HO-0135",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 116,
+    "alert_id": "ALT-HO-0135",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 117,
+    "alert_id": "ALT-HO-0043",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 118,
+    "alert_id": "ALT-HO-0056",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 119,
+    "alert_id": "ALT-HO-0056",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 120,
+    "alert_id": "ALT-HO-0079",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 121,
+    "alert_id": "ALT-HO-0070",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 122,
+    "alert_id": "ALT-HO-0022",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 123,
+    "alert_id": "ALT-HO-0075",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 124,
+    "alert_id": "ALT-HO-0077",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 125,
+    "alert_id": "ALT-HO-0163",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 126,
+    "alert_id": "ALT-HO-0155",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 127,
+    "alert_id": "ALT-HO-0125",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 128,
+    "alert_id": "ALT-HO-0036",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 129,
+    "alert_id": "ALT-HO-0167",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 130,
+    "alert_id": "ALT-HO-0015",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 131,
+    "alert_id": "ALT-HO-0089",
+    "action": "manual_review",
+    "tier": 2,
+    "reason": "Verdict unverifiable after retry \u2014 human review required",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 132,
+    "alert_id": "ALT-HO-0172",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 133,
+    "alert_id": "ALT-HO-0184",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 134,
+    "alert_id": "ALT-HO-0184",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 135,
+    "alert_id": "ALT-HO-0044",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 136,
+    "alert_id": "ALT-HO-0178",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 137,
+    "alert_id": "ALT-HO-0048",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 138,
+    "alert_id": "ALT-HO-0116",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 139,
+    "alert_id": "ALT-HO-0116",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 140,
+    "alert_id": "ALT-HO-0148",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 141,
+    "alert_id": "ALT-HO-0023",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 142,
+    "alert_id": "ALT-HO-0162",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 143,
+    "alert_id": "ALT-HO-0067",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 144,
+    "alert_id": "ALT-HO-0175",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 145,
+    "alert_id": "ALT-HO-0066",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 146,
+    "alert_id": "ALT-HO-0153",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 147,
+    "alert_id": "ALT-HO-0166",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 148,
+    "alert_id": "ALT-HO-0078",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 149,
+    "alert_id": "ALT-HO-0192",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 150,
+    "alert_id": "ALT-HO-0192",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 151,
+    "alert_id": "ALT-HO-0063",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 152,
+    "alert_id": "ALT-HO-0099",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 153,
+    "alert_id": "ALT-HO-0054",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 154,
+    "alert_id": "ALT-HO-0054",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 155,
+    "alert_id": "ALT-HO-0002",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 156,
+    "alert_id": "ALT-HO-0032",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 157,
+    "alert_id": "ALT-HO-0017",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 158,
+    "alert_id": "ALT-HO-0180",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 159,
+    "alert_id": "ALT-HO-0150",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 160,
+    "alert_id": "ALT-HO-0084",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 161,
+    "alert_id": "ALT-HO-0039",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 162,
+    "alert_id": "ALT-HO-0138",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 163,
+    "alert_id": "ALT-HO-0138",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 164,
+    "alert_id": "ALT-HO-0111",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 165,
+    "alert_id": "ALT-HO-0111",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 166,
+    "alert_id": "ALT-HO-0064",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 167,
+    "alert_id": "ALT-HO-0073",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 168,
+    "alert_id": "ALT-HO-0191",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 169,
+    "alert_id": "ALT-HO-0191",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 170,
+    "alert_id": "ALT-HO-0170",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 171,
+    "alert_id": "ALT-HO-0050",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 172,
+    "alert_id": "ALT-HO-0050",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 173,
+    "alert_id": "ALT-HO-0031",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 174,
+    "alert_id": "ALT-HO-0128",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 175,
+    "alert_id": "ALT-HO-0025",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 176,
+    "alert_id": "ALT-HO-0103",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 177,
+    "alert_id": "ALT-HO-0132",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 178,
+    "alert_id": "ALT-HO-0139",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 179,
+    "alert_id": "ALT-HO-0139",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 180,
+    "alert_id": "ALT-HO-0146",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 181,
+    "alert_id": "ALT-HO-0069",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 182,
+    "alert_id": "ALT-HO-0004",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 183,
+    "alert_id": "ALT-HO-0085",
+    "action": "manual_review",
+    "tier": 2,
+    "reason": "Verdict unverifiable after retry \u2014 human review required",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 184,
+    "alert_id": "ALT-HO-0129",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 185,
+    "alert_id": "ALT-HO-0028",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 186,
+    "alert_id": "ALT-HO-0037",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 187,
+    "alert_id": "ALT-HO-0119",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 188,
+    "alert_id": "ALT-HO-0119",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 189,
+    "alert_id": "ALT-HO-0142",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 190,
+    "alert_id": "ALT-HO-0142",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 191,
+    "alert_id": "ALT-HO-0029",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 192,
+    "alert_id": "ALT-HO-0136",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 193,
+    "alert_id": "ALT-HO-0136",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 194,
+    "alert_id": "ALT-HO-0062",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 195,
+    "alert_id": "ALT-HO-0047",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 196,
+    "alert_id": "ALT-HO-0134",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 197,
+    "alert_id": "ALT-HO-0134",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 198,
+    "alert_id": "ALT-HO-0202",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 199,
+    "alert_id": "ALT-HO-0195",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Contain the compromised account",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 200,
+    "alert_id": "ALT-HO-0195",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a credential reset on recovery",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 201,
+    "alert_id": "ALT-HO-0177",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 202,
+    "alert_id": "ALT-HO-0033",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 203,
+    "alert_id": "ALT-HO-0065",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 204,
+    "alert_id": "ALT-HO-0012",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 205,
+    "alert_id": "ALT-HO-0107",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 206,
+    "alert_id": "ALT-HO-0046",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 207,
+    "alert_id": "ALT-HO-0159",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 208,
+    "alert_id": "ALT-HO-0154",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 209,
+    "alert_id": "ALT-HO-0174",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 210,
+    "alert_id": "ALT-HO-0040",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 211,
+    "alert_id": "ALT-HO-0053",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 212,
+    "alert_id": "ALT-HO-0053",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 213,
+    "alert_id": "ALT-HO-0026",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised operations work under ticket",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 214,
+    "alert_id": "ALT-HO-0091",
+    "action": "manual_review",
+    "tier": 2,
+    "reason": "Verdict unverifiable after retry \u2014 human review required",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 215,
+    "alert_id": "ALT-HO-0008",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 216,
+    "alert_id": "ALT-HO-0200",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 217,
+    "alert_id": "ALT-HO-0080",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 218,
+    "alert_id": "ALT-HO-0060",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 219,
+    "alert_id": "ALT-HO-0060",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 220,
+    "alert_id": "ALT-HO-0165",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 221,
+    "alert_id": "ALT-HO-0144",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 222,
+    "alert_id": "ALT-HO-0144",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 223,
+    "alert_id": "ALT-HO-0110",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force a reset \u2014 the password is compromised",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 224,
+    "alert_id": "ALT-HO-0110",
+    "action": "disable_user",
+    "tier": 1,
+    "reason": "Disable until the owner re-enrols in MFA",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 225,
+    "alert_id": "ALT-HO-0019",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 226,
+    "alert_id": "ALT-HO-0057",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 227,
+    "alert_id": "ALT-HO-0057",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 228,
+    "alert_id": "ALT-HO-0131",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 229,
+    "alert_id": "ALT-HO-0106",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 230,
+    "alert_id": "ALT-HO-0157",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Cut the C2 channel by isolating the host",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 231,
+    "alert_id": "ALT-HO-0140",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 232,
+    "alert_id": "ALT-HO-0140",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 233,
+    "alert_id": "ALT-HO-0151",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 234,
+    "alert_id": "ALT-HO-0145",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 235,
+    "alert_id": "ALT-HO-0058",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 236,
+    "alert_id": "ALT-HO-0058",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 237,
+    "alert_id": "ALT-HO-0101",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 238,
+    "alert_id": "ALT-HO-0137",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 239,
+    "alert_id": "ALT-HO-0137",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 240,
+    "alert_id": "ALT-HO-0097",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 241,
+    "alert_id": "ALT-HO-0010",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 242,
+    "alert_id": "ALT-HO-0186",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 243,
+    "alert_id": "ALT-HO-0186",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 244,
+    "alert_id": "ALT-HO-0021",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 245,
+    "alert_id": "ALT-HO-0182",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Stop the encryption spread now",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 246,
+    "alert_id": "ALT-HO-0182",
+    "action": "wipe_host",
+    "tier": 2,
+    "reason": "Reimage the host once forensics are captured",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 247,
+    "alert_id": "ALT-HO-0071",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 248,
+    "alert_id": "ALT-HO-0068",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 249,
+    "alert_id": "ALT-HO-0042",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 250,
+    "alert_id": "ALT-HO-0147",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 251,
+    "alert_id": "ALT-HO-0082",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Log the approved privileged change for audit",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 252,
+    "alert_id": "ALT-HO-0171",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  }
+]

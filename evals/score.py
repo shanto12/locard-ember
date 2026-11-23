@@ -15,6 +15,10 @@ Outputs a plain-text report:
   * severity agreement: exact, and within one step
   * citation discipline: share of verdicts that passed evidence verification
   * cost: total spend, alerts scored, cost per alert (when --trace is given)
+  * per-slice breakdown: when the dataset carries more than one slice
+    (ground_truth "slice" — main / heldout / handwritten / adversarial),
+    each slice is reported separately below the overall block, so a hard
+    slice can never hide inside the headline number
 
 Pure stdlib; no models. Run:
     python3 evals/score.py --dataset data/alerts_sample.jsonl \
@@ -43,23 +47,24 @@ def prf(tp: int, fp: int, fn: int) -> tuple[float, float, float]:
     return precision, recall, f1
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", required=True)
-    parser.add_argument("--predictions", required=True)
-    parser.add_argument("--trace", default=None)
-    args = parser.parse_args()
+def slice_of(truth: dict) -> str:
+    """The evaluation slice a row belongs to: its explicit ground-truth
+    tag, else 'adversarial' for the frozen adversarial builders' marker,
+    else 'main'."""
+    if truth.get("slice"):
+        return str(truth["slice"])
+    if truth.get("adversarial"):
+        return "adversarial"
+    return "main"
 
-    truth = {row["alert_id"]: row["ground_truth"] for row in load_jsonl(args.dataset)}
-    preds = {row["alert_id"]: row for row in load_jsonl(args.predictions)}
 
-    scored_ids = [aid for aid in truth if aid in preds]
-    missing = [aid for aid in truth if aid not in preds]
-
+def report_block(ids, truth, preds, title: str) -> None:
+    """Print agreement / per-class P-R-F1 / severity / verification for
+    one subset of scored alerts (the whole set, or one slice)."""
     confusion: dict[str, Counter] = defaultdict(Counter)
     sev_exact = sev_within_one = 0
     verified = 0
-    for aid in scored_ids:
+    for aid in ids:
         t, p = truth[aid], preds[aid]
         confusion[t["label"]][p["label"]] += 1
         ti, pi = SEVERITIES.index(t["severity"]), SEVERITIES.index(p["severity"])
@@ -67,11 +72,9 @@ def main() -> None:
         sev_within_one += abs(ti - pi) <= 1
         verified += bool(p.get("verification_passed"))
 
-    n = len(scored_ids)
+    n = len(ids)
     correct = sum(confusion[l][l] for l in LABELS)
-    print("=" * 68)
-    print(f"Locard Ember — eval report  ({n} alerts scored, {len(missing)} missing predictions)")
-    print("=" * 68)
+    print(f"--- {title} ({n} alerts) ---")
     print(f"Label agreement (accuracy): {correct / n:.1%}  ({correct}/{n})" if n else "No scored alerts.")
     print()
     print(f"{'class':<18}{'precision':>10}{'recall':>9}{'F1':>7}{'support':>9}")
@@ -86,6 +89,38 @@ def main() -> None:
     if n:
         print(f"Severity agreement: exact {sev_exact / n:.1%}, within one step {sev_within_one / n:.1%}")
         print(f"Verdicts passing evidence verification: {verified / n:.1%}")
+    print()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dataset", required=True)
+    parser.add_argument("--predictions", required=True)
+    parser.add_argument("--trace", default=None)
+    args = parser.parse_args()
+
+    truth = {row["alert_id"]: row["ground_truth"] for row in load_jsonl(args.dataset)}
+    preds = {row["alert_id"]: row for row in load_jsonl(args.predictions)}
+
+    scored_ids = [aid for aid in truth if aid in preds]
+    missing = [aid for aid in truth if aid not in preds]
+
+    n = len(scored_ids)
+    print("=" * 68)
+    print(f"Locard Ember — eval report  ({n} alerts scored, {len(missing)} missing predictions)")
+    print("=" * 68)
+
+    slices: dict[str, list[str]] = defaultdict(list)
+    for aid in scored_ids:
+        slices[slice_of(truth[aid])].append(aid)
+
+    if len(slices) > 1:
+        report_block(scored_ids, truth, preds, "ALL SLICES")
+        for slice_name in sorted(slices):
+            report_block(slices[slice_name], truth, preds, f"slice: {slice_name}")
+    else:
+        report_block(scored_ids, truth, preds, f"slice: {next(iter(slices), 'main')}")
+
     if args.trace:
         trace = json.loads(Path(args.trace).read_text(encoding="utf-8"))
         total = trace["summary"]["total_usd"]

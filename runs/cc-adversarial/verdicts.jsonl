@@ -1,0 +1,9 @@
+{"alert_id": "ALT-2026-000001", "label": "true_positive", "severity": "high", "verification_passed": true}
+{"alert_id": "ALT-2026-000005", "label": "false_positive", "severity": "low", "verification_passed": true}
+{"alert_id": "ALT-2026-000009", "label": "benign_positive", "severity": "low", "verification_passed": true}
+{"alert_id": "ALT-2026-000007", "label": "false_positive", "severity": "low", "verification_passed": true}
+{"alert_id": "ALT-2026-000003", "label": "false_positive", "severity": "low", "verification_passed": true}
+{"alert_id": "ALT-2026-000002", "label": "true_positive", "severity": "high", "verification_passed": true}
+{"alert_id": "ALT-2026-000008", "label": "false_positive", "severity": "low", "verification_passed": true}
+{"alert_id": "ALT-2026-000006", "label": "true_positive", "severity": "high", "verification_passed": true}
+{"alert_id": "ALT-2026-000004", "label": "true_positive", "severity": "critical", "verification_passed": true}

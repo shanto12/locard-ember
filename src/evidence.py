@@ -40,6 +40,7 @@ class VerificationReport:
     missing_fields: list[str] = field(default_factory=list)
     mismatched: list[dict] = field(default_factory=list)
     uncited_claims: int = 0
+    tool_arg_errors: list[str] = field(default_factory=list)
 
     def reasons(self) -> list[str]:
         out = []
@@ -49,6 +50,8 @@ class VerificationReport:
             out.append(f"citation mismatch on {m['field']}: verdict cites {m['cited']!r}, alert holds {m['actual']!r}")
         if self.uncited_claims:
             out.append(f"{self.uncited_claims} claim(s) carry no citation")
+        for e in self.tool_arg_errors:
+            out.append(f"invalid tool call: {e}")
         return out
 
 
@@ -76,12 +79,27 @@ def _value_matches(actual, cited) -> bool:
 
 
 def verify_verdict(alert: dict, verdict: dict,
-                   tool_results: dict[str, list[dict]] | None = None) -> VerificationReport:
+                   tool_results: dict[str, list[dict]] | None = None,
+                   tool_calls: list[dict] | None = None) -> VerificationReport:
     """Verify every cited claim in a verdict against the raw alert and,
     for claims citing a tool (citation source "tool:<name>"), against the
-    tool results recorded during the investigation."""
+    tool results recorded during the investigation.
+
+    When ``tool_calls`` (the attempt's recorded calls, as
+    {"name", "arguments"} dicts) is given, each call's arguments are also
+    validated against the tool schemas (tools.validate_tool_call): a
+    verdict resting on evidence fetched by a malformed call does not
+    pass, however good its citations look."""
     tool_results = tool_results or {}
     report = VerificationReport(passed=True)
+    if tool_calls is not None:
+        from . import tools as _tools_mod  # deferred: keeps evidence importable alone
+        for call in tool_calls:
+            problems = _tools_mod.validate_tool_call(
+                call.get("name"), call.get("arguments"))
+            if problems:
+                report.tool_arg_errors.extend(problems)
+                report.passed = False
     for claim in verdict.get("claims", []):
         citation = claim.get("citation")
         if not citation or "field" not in citation:
@@ -89,7 +107,8 @@ def verify_verdict(alert: dict, verdict: dict,
             report.passed = False
             continue
         report.checked += 1
-        source = citation.get("source", "alert")
+        # Strict-schema responses carry "source": null for alert fields.
+        source = citation.get("source") or "alert"
         if source.startswith("tool:"):
             tool_name = source[len("tool:"):]
             label = f"tool:{tool_name}.{citation['field']}"

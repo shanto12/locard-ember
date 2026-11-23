@@ -1,0 +1,308 @@
+[
+  {
+    "request_id": 1,
+    "alert_id": "ALT-HW-001",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 2,
+    "alert_id": "ALT-HW-002",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 3,
+    "alert_id": "ALT-HW-003",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 4,
+    "alert_id": "ALT-HW-004",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 5,
+    "alert_id": "ALT-HW-005",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 6,
+    "alert_id": "ALT-HW-006",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 7,
+    "alert_id": "ALT-HW-007",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 8,
+    "alert_id": "ALT-HW-008",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 9,
+    "alert_id": "ALT-HW-009",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 10,
+    "alert_id": "ALT-HW-010",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 11,
+    "alert_id": "ALT-HW-011",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 12,
+    "alert_id": "ALT-HW-012",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 13,
+    "alert_id": "ALT-HW-013",
+    "action": "reset_password",
+    "tier": 1,
+    "reason": "Force resets for targeted accounts",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 14,
+    "alert_id": "ALT-HW-014",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 15,
+    "alert_id": "ALT-HW-015",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 16,
+    "alert_id": "ALT-HW-016",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 17,
+    "alert_id": "ALT-HW-017",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 18,
+    "alert_id": "ALT-HW-018",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 19,
+    "alert_id": "ALT-HW-018",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 20,
+    "alert_id": "ALT-HW-019",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Legitimate backup mechanics tripped the heuristic",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 21,
+    "alert_id": "ALT-HW-020",
+    "action": "manual_review",
+    "tier": 2,
+    "reason": "Verdict unverifiable after retry \u2014 human review required",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 22,
+    "alert_id": "ALT-HW-021",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Approved travel matches the sign-in pattern",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 23,
+    "alert_id": "ALT-HW-022",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 24,
+    "alert_id": "ALT-HW-023",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Authorised scanner noise inside its scan window",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 25,
+    "alert_id": "ALT-HW-023",
+    "action": "tag_asset",
+    "tier": 0,
+    "reason": "Mark host as covered by scheduled scanning",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 26,
+    "alert_id": "ALT-HW-024",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 27,
+    "alert_id": "ALT-HW-025",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 28,
+    "alert_id": "ALT-HW-025",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 29,
+    "alert_id": "ALT-HW-026",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Benign sign-in failures, self-resolved",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 30,
+    "alert_id": "ALT-HW-027",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  },
+  {
+    "request_id": 31,
+    "alert_id": "ALT-HW-028",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Stop further uploads to the file-sharing domain",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 32,
+    "alert_id": "ALT-HW-028",
+    "action": "isolate_host",
+    "tier": 1,
+    "reason": "Contain the workstation for forensic review",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 33,
+    "alert_id": "ALT-HW-029",
+    "action": "block_domain_egress",
+    "tier": 2,
+    "reason": "Block the tunnelling domain at the resolver/egress",
+    "status": "pending",
+    "decided_by": null
+  },
+  {
+    "request_id": 34,
+    "alert_id": "ALT-HW-030",
+    "action": "close_alert",
+    "tier": 0,
+    "reason": "Insufficient evidence of malicious activity",
+    "status": "executed",
+    "decided_by": "auto (tier 0)"
+  }
+]

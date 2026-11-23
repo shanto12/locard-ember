@@ -98,6 +98,52 @@ TOOL_SPECS: list[dict] = [
 
 TOOL_NAMES = tuple(spec["function"]["name"] for spec in TOOL_SPECS)
 
+_PARAMETERS = {spec["function"]["name"]: spec["function"]["parameters"]
+               for spec in TOOL_SPECS}
+
+_TYPE_CHECKS = {
+    "string": lambda v: isinstance(v, str),
+    "number": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool),
+    "integer": lambda v: isinstance(v, int) and not isinstance(v, bool),
+    "boolean": lambda v: isinstance(v, bool),
+    "object": lambda v: isinstance(v, dict),
+    "array": lambda v: isinstance(v, list),
+}
+
+
+def validate_tool_call(name: str, arguments) -> list[str]:
+    """Validate one model-emitted tool call against its function schema.
+
+    Returns a list of problems (empty = valid): unknown tool, arguments
+    not an object, a required argument missing, an argument the schema
+    does not declare, or an argument of the wrong type. The investigator
+    runs this BEFORE executing any call (a bad call is surfaced to the
+    model as an error, never executed), and the evidence verifier runs it
+    over the recorded calls — fetched evidence only counts when the call
+    that fetched it was well-formed. Pure and deterministic.
+    """
+    spec = _PARAMETERS.get(name)
+    if spec is None:
+        return [f"unknown tool: {name!r} (known: {', '.join(TOOL_NAMES)})"]
+    if not isinstance(arguments, dict):
+        return [f"tool {name}: arguments must be an object, got {type(arguments).__name__}"]
+    problems = []
+    properties = spec.get("properties", {})
+    for required in spec.get("required", []):
+        if arguments.get(required) is None:
+            problems.append(f"tool {name}: missing required argument {required!r}")
+    for key, value in arguments.items():
+        prop = properties.get(key)
+        if prop is None:
+            problems.append(f"tool {name}: undeclared argument {key!r}")
+            continue
+        check = _TYPE_CHECKS.get(prop.get("type"))
+        if check is not None and value is not None and not check(value):
+            problems.append(
+                f"tool {name}: argument {key!r} must be {prop.get('type')}, "
+                f"got {type(value).__name__}")
+    return problems
+
 
 def _as_dict(value) -> dict:
     return value if isinstance(value, dict) else {}

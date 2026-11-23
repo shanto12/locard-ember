@@ -89,6 +89,13 @@ def compute_cost_usd(input_tokens: int, cached_input_tokens: int, output_tokens:
     return cost, over_tier
 
 
+# Reasoning-effort values Muse Ember accepts. "none" is NOT one of them
+# (the API returns HTTP 400), and an unset effort defaults to "max" on the
+# API side — so the trace refuses to record a call at an unlisted effort:
+# an unaccounted effort is an accounting bug, not a style issue.
+EFFORT_LEVELS = ("minimal", "low", "medium", "high", "xhigh", "max")
+
+
 @dataclass
 class CallRecord:
     seq: int
@@ -109,6 +116,8 @@ class CallRecord:
     reasoning_tokens: int = 0    # reasoning tokens billed inside output_tokens
     response: str | None = None  # full response text (full trace mode only)
     response_hash: str | None = None
+    turn: int = 0                # tool-loop turn within its investigation (0 = first call)
+    preflight_tokens: int | None = None  # token-count preflight for this call, when taken
 
 
 @dataclass
@@ -132,19 +141,38 @@ class CostTrace:
         effort: str = "minimal",
         reasoning_tokens: int = 0,
         response: str | None = None,
+        turn: int = 0,
+        preflight_tokens: int | None = None,
     ) -> CallRecord:
         """Record one completed API call and return its record.
 
-        Raises ValueError on inconsistent token counts. Warns via the
-        record's flags (over_tier / over_cap) rather than raising on budget
-        issues — the caller decides whether to halt; the flags make sure the
-        trace itself shows exactly when a line was crossed.
+        Raises ValueError on inconsistent token counts or an unlisted
+        reasoning effort. Warns via the record's flags (over_tier /
+        over_cap) rather than raising on budget issues — the caller decides
+        whether to halt; the flags make sure the trace itself shows exactly
+        when a line was crossed.
+
+        Tier accounting is PER TURN: ``input_tokens`` is the whole request
+        as billed — cached tokens included, and, inside a tool loop, the
+        accumulated conversation history included — because that is what
+        the 200K tier counts. A multi-round investigation can therefore
+        cross the tier on a later turn even when its first turn was small;
+        ``turn`` records which turn of the investigation each call was,
+        and summary() lists every crossing by turn.
 
         In "full" mode the prompt and response text are stored on the
         record; in "hash" mode only their hashes are. ``reasoning_tokens``
         is informational (it is a subset of ``output_tokens``, billed at the
         output rate) and powers the per-effort accounting in summary().
+        ``preflight_tokens`` is the token-count preflight taken before the
+        call was sent (Meta's input_tokens endpoint shape; see the
+        transports) — the priced-before-sending evidence.
         """
+        if effort not in EFFORT_LEVELS:
+            raise ValueError(
+                f"unaccounted reasoning effort {effort!r}: must be one of "
+                f"{EFFORT_LEVELS} ('none' is invalid on the API and an unset "
+                "effort defaults to 'max')")
         if reasoning_tokens > output_tokens:
             raise ValueError("reasoning_tokens cannot exceed output_tokens")
         cost, over_tier = compute_cost_usd(input_tokens, cached_input_tokens, output_tokens)
@@ -169,6 +197,8 @@ class CostTrace:
             reasoning_tokens=reasoning_tokens,
             response=response if keep else None,
             response_hash=prompt_hash(response) if response is not None else None,
+            turn=turn,
+            preflight_tokens=preflight_tokens,
         )
         self.calls.append(record)
         return record
@@ -206,6 +236,8 @@ class CostTrace:
                 reasoning_tokens=call.reasoning_tokens,
                 response=call.response if self.mode == "full" else None,
                 response_hash=call.response_hash,
+                turn=call.turn,
+                preflight_tokens=call.preflight_tokens,
             ))
 
     # -- reporting ---------------------------------------------------------
@@ -238,6 +270,18 @@ class CostTrace:
             "cap_usd": self.cap_usd,
             "remaining_usd": round(self.cap_usd - self.total_usd, 6),
             "over_tier_calls": sum(1 for c in self.calls if c.over_tier),
+            "over_tier_turns": [
+                {"seq": c.seq, "purpose": c.purpose, "turn": c.turn,
+                 "input_tokens": c.input_tokens}
+                for c in self.calls if c.over_tier
+            ],
+            "preflight_over_tier_calls": sum(
+                1 for c in self.calls
+                if c.preflight_tokens is not None
+                and c.preflight_tokens > LONG_CONTEXT_INPUT_THRESHOLD),
+            "max_preflight_tokens": max(
+                (c.preflight_tokens for c in self.calls
+                 if c.preflight_tokens is not None), default=None),
             "cost_per_call_usd": round(self.total_usd / len(self.calls), 8) if self.calls else 0.0,
         }
 
@@ -281,17 +325,19 @@ class CostTrace:
         with path.open("w", encoding="utf-8", newline="") as fh:
             writer = csv.writer(fh)
             writer.writerow([
-                "seq", "ts", "model", "purpose", "effort", "prompt_hash",
-                "response_hash", "input_tokens", "cached_input_tokens",
-                "output_tokens", "reasoning_tokens", "cost_usd",
-                "cumulative_usd", "over_tier", "over_cap",
+                "seq", "ts", "model", "purpose", "effort", "turn",
+                "prompt_hash", "response_hash", "input_tokens",
+                "cached_input_tokens", "output_tokens", "reasoning_tokens",
+                "preflight_tokens", "cost_usd", "cumulative_usd",
+                "over_tier", "over_cap",
             ])
             for c in self.calls:
                 writer.writerow([
-                    c.seq, c.ts, c.model, c.purpose, c.effort, c.prompt_hash,
-                    c.response_hash, c.input_tokens, c.cached_input_tokens,
-                    c.output_tokens, c.reasoning_tokens, c.cost_usd,
-                    c.cumulative_usd, c.over_tier, c.over_cap,
+                    c.seq, c.ts, c.model, c.purpose, c.effort, c.turn,
+                    c.prompt_hash, c.response_hash, c.input_tokens,
+                    c.cached_input_tokens, c.output_tokens, c.reasoning_tokens,
+                    c.preflight_tokens, c.cost_usd, c.cumulative_usd,
+                    c.over_tier, c.over_cap,
                 ])
         return path
 
