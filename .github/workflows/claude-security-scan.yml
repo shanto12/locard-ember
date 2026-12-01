@@ -1,0 +1,27 @@
+# Claude Security plugin: manual whole-repository scan (official "Scheduled scans" sample,
+# with no cron: it runs only when started from the Actions tab). A full scan can take hours
+# and costs much more than a PR review. Report is in the job summary.
+name: Claude Security plugin (manual full scan)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  claude-security-scheduled:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: anthropics/claude-plugins-official/plugins/claude-security@d0d514288960e7a78e1a76e4a3ec694416458726 # v0.13.0, the pin given in code.claude.com/docs/en/claude-security
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          scan_effort: low
+          model: opus
+          scheduled_fail_on: never
